@@ -1,0 +1,59 @@
+#!/bin/bash
+set -e
+
+BASE="/ComfyUI/models"
+
+# ===== 建立所需資料夾 =====
+mkdir -p $BASE/checkpoints
+mkdir -p $BASE/unet
+mkdir -p $BASE/diffusion_models
+mkdir -p $BASE/text_encoders
+mkdir -p $BASE/clip
+mkdir -p $BASE/vae
+mkdir -p $BASE/loras
+mkdir -p $BASE/controlnet
+mkdir -p $BASE/upscale_models
+mkdir -p $BASE/pulid
+mkdir -p $BASE/insightface/models/antelopev2
+mkdir -p $BASE/ipadapter
+mkdir -p $BASE/clip_vision
+ 
+
+  wget -c "https://civitai.com/api/download/models/2555640?type=Model&format=SafeTensor&size=full&fp=fp8&token=da9c68a812ddbd35562e160050152591" \
+  -O $BASE/diffusion_models/DaSiWaV9HIGH.safetensors
+  
+wget -c "https://civitai.com/api/download/models/2555652?type=Model&format=SafeTensor&size=full&fp=fp8&token=da9c68a812ddbd35562e160050152591" \
+  -O $BASE/diffusion_models/DaSiWaV9LOW.safetensors
+  
+wget -c "https://civitai.com/api/download/models/2553151?type=Model&format=SafeTensor&token=da9c68a812ddbd35562e160050152591" \
+ -O $BASE/loras/DR34ML4YHIGH.safetensors
+
+wget -c "https://civitai.com/api/download/models/2553271?type=Model&format=SafeTensor&token=da9c68a812ddbd35562e160050152591" \
+ -O $BASE/loras/DR34ML4YLOW.safetensors
+
+wget -c "https://civitai.com/api/download/models/2176450?type=Model&format=SafeTensor&token=da9c68a812ddbd35562e160050152591" \
+ -O $BASE/loras/CumshotHIGH.safetensors
+
+wget -c "https://civitai.com/api/download/models/2178869?type=Model&format=SafeTensor&token=da9c68a812ddbd35562e160050152591" \
+ -O $BASE/loras/CumshotLOW.safetensors
+
+wget -c "https://civitai.com/api/download/models/2073605?type=Model&format=SafeTensor&token=da9c68a812ddbd35562e160050152591" \
+ -O $BASE/loras/GeneralHIGH.safetensors
+
+wget -c "https://civitai.com/api/download/models/2083303?type=Model&format=SafeTensor&token=da9c68a812ddbd35562e160050152591" \
+ -O $BASE/loras/GeneralLOW.safetensors
+ 
+ wget -c "https://civitai.com/api/download/models/2514310?type=Model&format=SafeTensor&size=pruned&fp=fp16" \
+  -O $BASE/checkpoints/WAIillustriousSDXL.safetensors
+
+wget -c "https://civitai.com/api/download/models/2699886?type=Model&format=SafeTensor&size=pruned&fp=fp32&token=da9c68a812ddbd35562e160050152591" \
+  -O $BASE/diffusion_models/DarkBeast32.safetensors
+
+wget -c "https://huggingface.co/Comfy-Org/z_image_turbo/resolve/main/split_files/text_encoders/qwen_3_4b.safetensors" \
+  -O $BASE/text_encoders/qwen_3_4b.safetensors
+
+wget -c "https://civitai.com/api/download/models/2699886?type=VAE&format=SafeTensor&size=pruned&fp=fp32&token=da9c68a812ddbd35562e160050152591" \
+  -O $BASE/vae/Flux16CVAE.safetensors
+  
+
+echo "✅ OK！"

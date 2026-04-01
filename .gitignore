@@ -1,0 +1,61 @@
+.DS_Store
+venv
+.env
+data
+models
+simulated_uploaded
+__pycache__
+.specstory/
+
+# Log files
+logs*.txt
+*.log
+
+# Test files and resources
+test_input copy*.json
+test_resources/*
+!test_resources/archive/
+test_resources/archive/*
+!test_resources/README.md
+!test_resources/moshimosh_sdxl_runpod.json
+!test_resources/moshimosh_videogen_runpod.json
+!test_resources/API_MoshiMoshAI(VideoGen)(v4).json
+!test_resources/API_MoshiMoshAI(VideoGen)(v4)_runpod.json
+!test_resources/API_MoshiMoshAI(VideoGen) (2).json
+output/
+input/
+temp/
+
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+
+# Docker
+.docker/
+
+# Local test files
+test_local.py
+/ComfyUI_BugReport_*.txt
+
+# Models (Double check)
+*.safetensors
+*.ckpt
+*.onnx
+*.pth
